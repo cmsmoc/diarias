@@ -8,7 +8,7 @@ const ASSETS = [
   '/',
   '/index.html',
   '/modo-facil.html',
-  '/css/style.css',
+  '/index.html',
   '/css/modo-facil.css',
   '/js/app.js',
   '/js/mascaras.js',

@@ -3,360 +3,1316 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1a73e8">
+  <meta name="theme-color" content="#0D2E5A">
   <meta name="description" content="Solicitação de Diárias — Conselho Municipal de Saúde de Montes Claros">
   <title>Solicitar Diárias · CMS Montes Claros</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Ícone PWA placeholder -->
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════════════════
+   CMS DIÁRIAS PWA — Identidade Visual CMS Montes Claros
+   Paleta: Navy #0D2E5A · Blue #1B6CB5 · Green #1E8A4A · Yellow #F5C400
+   Tipografia: Montserrat (display) · Open Sans (corpo)
+═══════════════════════════════════════════════════ */
+
+:root {
+  --navy:    #0D2E5A;
+  --blue:    #1B6CB5;
+  --green:   #1E8A4A;
+  --yellow:  #F5C400;
+  --white:   #FFFFFF;
+  --off:     #F7F8FA;
+  --ink:     #111827;
+  --muted:   #6B7280;
+  --border:  #E5E7EB;
+  --red:     #DC2626;
+  --red-bg:  #FEF2F2;
+  --blue-bg: #EFF6FF;
+  --grn-bg:  #F0FDF4;
+  --yel-bg:  #FEFCE8;
+
+  --font-d:  'Montserrat', sans-serif;
+  --font-b:  'Open Sans', sans-serif;
+  --r-sm:    6px;
+  --r-md:    10px;
+  --r-lg:    16px;
+  --shadow:  0 2px 8px rgba(13,46,90,0.08);
+  --shadow-md: 0 4px 20px rgba(13,46,90,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-b);
+  background: var(--off);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ══ STRIPE ══ */
+.cms-stripe {
+  height: 4px;
+  background: linear-gradient(to right, var(--yellow) 33.3%, var(--green) 33.3% 66.6%, var(--blue) 66.6%);
+}
+
+/* ══ TOPBAR ══ */
+.topbar {
+  background: var(--navy);
+  padding: 0 32px;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.topbar-brand {
+  font-family: var(--font-d);
+  font-weight: 700; font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: white; display: flex; align-items: center; gap: 10px;
+}
+.topbar-brand span { color: var(--yellow); }
+.topbar-logo {
+  width: 32px; height: 32px;
+  border: 1.5px solid rgba(245,196,0,0.4);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-btn {
+  font-family: var(--font-d); font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 7px 14px; border-radius: var(--r-sm);
+  cursor: pointer; border: none; transition: opacity .15s;
+  text-decoration: none;
+}
+.topbar-btn-yellow { background: var(--yellow); color: var(--navy); }
+.topbar-btn-yellow:hover { opacity: .85; }
+.topbar-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.75);
+}
+.topbar-btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+.tip-toggle-wrap { display: flex; align-items: center; gap: 6px; }
+.tip-toggle-label { font-size: 10px; color: rgba(255,255,255,0.5); font-family: var(--font-d); letter-spacing: 1px; text-transform: uppercase; }
+.tip-toggle {
+  width: 36px; height: 20px; border-radius: 10px;
+  background: rgba(255,255,255,0.15); border: none;
+  cursor: pointer; position: relative; transition: background .2s;
+  flex-shrink: 0;
+}
+.tip-toggle::after {
+  content: ''; position: absolute;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: white; top: 3px; left: 3px;
+  transition: transform .2s;
+}
+.tip-toggle.on { background: var(--yellow); }
+.tip-toggle.on::after { transform: translateX(16px); }
+
+/* ══ PROGRESS ══ */
+.progress-wrap { background: rgba(255,255,255,0.08); height: 2px; }
+.progress-fill {
+  height: 2px;
+  background: linear-gradient(90deg, var(--yellow), var(--green));
+  width: 0%; transition: width .4s ease;
+}
+
+/* ══ PAGE HERO ══ */
+.page-hero {
+  background: var(--navy);
+  padding: 36px 32px 28px;
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; bottom: -80px; right: -80px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,196,0,0.1) 0%, transparent 65%);
+}
+.hero-eyebrow {
+  font-family: var(--font-d); font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 8px;
+}
+.hero-title {
+  font-family: var(--font-d); font-size: clamp(22px,3.5vw,32px);
+  font-weight: 900; color: white; letter-spacing: -0.5px;
+  line-height: 1.1; margin-bottom: 6px;
+}
+.hero-title em { color: var(--yellow); font-style: normal; }
+.hero-sub { font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+/* Banner de perfil carregado */
+.perfil-banner {
+  display: none; margin-top: 14px;
+  background: rgba(245,196,0,0.12); border: 1px solid rgba(245,196,0,0.3);
+  border-radius: var(--r-sm); padding: 8px 14px;
+  font-size: 12px; color: rgba(255,255,255,0.85);
+  display: flex; align-items: center; gap: 8px;
+}
+.perfil-banner.hidden { display: none !important; }
+
+/* ══ MAIN ══ */
+.main { max-width: 920px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* ══ SEÇÃO DO FORMULÁRIO ══ */
+.form-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeUp .3s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.form-section:nth-child(1) { animation-delay:.04s; }
+.form-section:nth-child(2) { animation-delay:.08s; }
+.form-section:nth-child(3) { animation-delay:.12s; }
+.form-section:nth-child(4) { animation-delay:.16s; }
+.form-section:nth-child(5) { animation-delay:.20s; }
+.form-section:nth-child(6) { animation-delay:.24s; }
+
+.sec-head {
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(to right, #f8faff, var(--white));
+}
+.sec-icon {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: var(--blue-bg); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.sec-title { font-family: var(--font-d); font-size: 13px; font-weight: 700; color: var(--navy); }
+.sec-sub   { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.sec-chevron { margin-left: auto; color: var(--muted); transition: transform .2s; font-size: 12px; }
+.sec-head.collapsed .sec-chevron { transform: rotate(-90deg); }
+.sec-body { padding: 20px; }
+.sec-body.collapsed { display: none; }
+
+/* ══ CAMPOS ══ */
+.fgrid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.g4 { grid-template-columns: repeat(4,1fr); }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+
+.field { position: relative; }
+.flabel {
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--font-d); font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 5px;
+}
+.flabel .req { color: var(--red); }
+.tip-btn {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--blue-bg); color: var(--blue);
+  font-size: 8px; font-weight: 700; border: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: help; transition: background .15s; flex-shrink: 0;
+  font-family: var(--font-d);
+}
+.tip-btn:hover { background: var(--blue); color: white; }
+.tip-btn.hidden { display: none; }
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  font-family: var(--font-b);
+  font-size: 13px; color: var(--ink);
+  background: var(--white); outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(27,108,181,0.12);
+}
+.field input.erro { border-color: var(--red); background: var(--red-bg); }
+.field input.ok   { border-color: var(--green); }
+.field .hint { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.field .erro-msg { font-size: 11px; color: var(--red); margin-top: 4px; display: none; font-weight: 600; }
+.field .erro-msg.visible { display: block; }
+
+/* ══ PILLS ══ */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  font-family: var(--font-d); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  cursor: pointer; user-select: none; background: var(--white);
+  transition: all .15s;
+}
+.pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); }
+.pill.sel { border-color: var(--navy); background: var(--navy); color: var(--yellow); }
+.pill input { display: none; }
+
+/* ══ BOTÕES ══ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-family: var(--font-d); font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 11px 22px; border-radius: var(--r-sm);
+  cursor: pointer; border: none; transition: opacity .15s, transform .15s;
+  text-decoration: none;
+}
+.btn:hover { opacity: .87; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+.btn-primary  { background: var(--yellow); color: var(--navy); }
+.btn-blue     { background: var(--blue);   color: var(--white); }
+.btn-navy     { background: var(--navy);   color: var(--white); }
+.btn-green    { background: var(--green);  color: var(--white); }
+.btn-outline  { background: transparent; border: 2px solid var(--blue); color: var(--blue); }
+.btn-ghost    { background: transparent; color: var(--blue); font-size: 11px; padding: 8px 12px; }
+.btn-ghost:hover { background: var(--blue-bg); opacity: 1; transform: none; }
+.btn-danger   { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+.btn-full { width: 100%; }
+.btn-lg { padding: 14px 28px; font-size: 12px; }
+
+/* ══ BARRA DE AÇÃO ══ */
+.action-bar {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px;
+  box-shadow: var(--shadow-md);
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+}
+.action-left  { flex: 1; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.action-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ══ RESULTADO ══ */
+.resultado {
+  display: none;
+  background: linear-gradient(135deg, var(--grn-bg) 0%, var(--blue-bg) 100%);
+  border: 1px solid #86efac; border-radius: var(--r-lg);
+  padding: 28px; text-align: center; margin-top: 16px;
+  animation: fadeUp .4s ease;
+}
+.resultado.visible { display: block; }
+.resultado-icon  { font-size: 44px; margin-bottom: 10px; }
+.resultado-title { font-family: var(--font-d); font-size: 20px; font-weight: 900; color: var(--green); margin-bottom: 6px; }
+.resultado-sub   { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.resultado-btns  { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ══ MODAL ══ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(13,46,90,0.6); backdrop-filter: blur(4px);
+  z-index: 500; align-items: center; justify-content: center;
+}
+.modal-overlay.visible { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 28px; width: 100%; max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  animation: fadeUp .3s ease;
+}
+.modal-title {
+  font-family: var(--font-d); font-size: 16px; font-weight: 900;
+  color: var(--navy); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label {
+  display: block; font-family: var(--font-d); font-size: 10px;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 5px;
+}
+.modal-field input {
+  width: 100%; border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 11px 13px;
+  font-family: var(--font-b); font-size: 14px; color: var(--ink);
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.modal-field input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(27,108,181,0.12);
+}
+.modal-btns { display: flex; gap: 10px; margin-top: 18px; }
+.modal-btns .btn { flex: 1; }
+
+/* PIN DOTS */
+.pin-dots { display: flex; gap: 10px; justify-content: center; margin: 16px 0; }
+.pin-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--border);
+  transition: all .15s;
+}
+.pin-dot.filled { background: var(--navy); border-color: var(--navy); }
+
+/* PIN PAD */
+.pin-pad {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+  max-width: 220px; margin: 0 auto;
+}
+.pin-key {
+  background: var(--off); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 14px;
+  font-family: var(--font-d); font-size: 18px; font-weight: 700;
+  color: var(--navy); cursor: pointer; text-align: center;
+  transition: background .1s, transform .1s;
+  user-select: none;
+}
+.pin-key:hover { background: var(--blue-bg); border-color: var(--blue); }
+.pin-key:active { transform: scale(0.94); }
+.pin-key.del { font-size: 14px; color: var(--muted); }
+.pin-key.empty { cursor: default; background: transparent; border-color: transparent; }
+
+/* INFO PERFIL */
+.info-box {
+  background: var(--yel-bg); border: 1px solid rgba(245,196,0,0.4);
+  border-radius: var(--r-sm); padding: 12px 14px;
+  font-size: 12px; color: var(--ink); line-height: 1.6;
+  margin-bottom: 14px;
+}
+.info-box strong { color: var(--navy); }
+
+/* ══ OVERLAY LOADING ══ */
+.overlay-loading {
+  display: none; position: fixed; inset: 0;
+  background: rgba(13,46,90,0.7); backdrop-filter: blur(5px);
+  z-index: 600; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+}
+.overlay-loading.visible { display: flex; }
+.spinner {
+  width: 52px; height: 52px;
+  border: 4px solid rgba(245,196,0,0.25);
+  border-top-color: var(--yellow); border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: white; font-family: var(--font-d); font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+.loading-sub  { color: rgba(255,255,255,.55); font-size: 12px; }
+
+/* ══ TOOLTIP ══ */
+.tooltip-bubble {
+  position: fixed; background: var(--navy);
+  color: white; padding: 9px 13px; border-radius: var(--r-sm);
+  font-size: 12px; line-height: 1.55; max-width: 240px;
+  font-family: var(--font-b); pointer-events: none;
+  z-index: 9999; opacity: 0; transition: opacity .15s;
+  box-shadow: var(--shadow-md);
+}
+.tooltip-bubble.visible { opacity: 1; }
+
+/* ══ TOAST ══ */
+.toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 700; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--navy); color: white;
+  padding: 11px 16px; border-radius: var(--r-md);
+  font-size: 13px; font-family: var(--font-b); font-weight: 600;
+  box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 8px;
+  animation: slideIn .3s ease; max-width: 300px;
+  border-left: 3px solid var(--blue);
+}
+.toast.ok  { border-left-color: var(--green); }
+.toast.err { border-left-color: var(--red); }
+.toast.warn { border-left-color: var(--yellow); }
+@keyframes slideIn { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:translateX(0); } }
+
+/* ══ RODAPÉ ══ */
+footer {
+  background: var(--navy); color: rgba(255,255,255,.5);
+  text-align: center; padding: 24px 20px;
+  font-size: 12px; font-family: var(--font-b);
+  margin-top: 16px;
+}
+footer strong { color: rgba(255,255,255,.85); }
+footer img { height: 34px; opacity: .65; display: block; margin: 0 auto 8px; }
+
+/* ══ RESPONSIVO ══ */
+@media (max-width: 640px) {
+  .g2,.g3,.g4 { grid-template-columns: 1fr; }
+  .s2,.s3 { grid-column: span 1; }
+  .topbar { padding: 0 16px; }
+  .main { padding: 16px 12px 80px; }
+  .action-bar { flex-direction: column; }
+  .action-left, .action-right { width: 100%; }
+  .pin-pad { max-width: 200px; }
+}
+</style>
 </head>
 <body>
 
-<!-- ── OVERLAY LOADING ── -->
-<div id="overlay-loading" class="overlay-loading">
-  <div class="loading-spinner"></div>
-  <div class="loading-text">Gerando seu documento…</div>
-  <div style="color:rgba(255,255,255,0.6);font-size:13px;">Isso pode levar alguns segundos</div>
+<!-- ══ STRIPE ══ -->
+<div class="cms-stripe"></div>
+
+<!-- ══ LOADING ══ -->
+<div class="overlay-loading" id="overlay-loading">
+  <div class="spinner"></div>
+  <div class="loading-text">Gerando documento…</div>
+  <div class="loading-sub">Aguarde alguns segundos</div>
 </div>
 
-<!-- ── TOAST CONTAINER ── -->
-<div id="toast-container" class="toast-container"></div>
+<!-- ══ TOASTS ══ -->
+<div class="toast-wrap" id="toast-wrap"></div>
 
-<!-- ── TOOLTIP ── -->
+<!-- ══ TOOLTIP ══ -->
 <div class="tooltip-bubble" id="tooltip-bubble"></div>
 
-<!-- ════════════════════════════════════
-     HEADER
-════════════════════════════════════ -->
-<header class="app-header">
-  <div class="header-inner">
-    <div class="header-brand">
-      <div class="header-logo">📋</div>
-      <div>
-        <div class="header-title">Solicitação de Diárias</div>
-        <div class="header-sub">Conselho Municipal de Saúde · Montes Claros</div>
+<!-- ══════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════ -->
+<header>
+  <nav class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">📋</div>
+      CMS <span>Montes Claros</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="tip-toggle-wrap">
+        <span class="tip-toggle-label">Dicas</span>
+        <button class="tip-toggle on" id="tip-toggle" onclick="toggleDicas()" title="Ativar/desativar dicas"></button>
       </div>
+      <button class="topbar-btn topbar-btn-ghost" onclick="abrirModalPerfil('carregar')">👤 Meu Perfil</button>
+      <a href="modo-facil.html" class="topbar-btn topbar-btn-yellow">🙋 Modo Fácil</a>
     </div>
-    <div class="header-actions">
-      <button class="btn-tooltip-toggle" onclick="toggleTooltips()">💡 Dicas: ON</button>
-      <a href="modo-facil.html" class="btn-modo-facil">🙋 Modo Fácil</a>
-    </div>
-  </div>
-  <div class="progress-bar-wrap">
-    <div class="progress-bar-fill" id="progress-bar"></div>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progress-fill"></div>
   </div>
 </header>
 
-<!-- ════════════════════════════════════
-     FORMULÁRIO
-════════════════════════════════════ -->
-<main class="main-container">
-  <form id="form-diarias" novalidate>
+<!-- ══ HERO ══ -->
+<div class="page-hero">
+  <div class="hero-eyebrow">Decreto Municipal nº 2.620/2009</div>
+  <h1 class="hero-title">Solicitação de <em>Diárias</em></h1>
+  <p class="hero-sub">Proposta de Concessão de Passagens e Diárias · Secretaria Municipal de Saúde</p>
+  <div class="perfil-banner hidden" id="perfil-banner">
+    ✅ <span id="perfil-banner-txt">Perfil carregado.</span>
+    <button onclick="limparPerfil()" style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:11px;">✕ Limpar</button>
+  </div>
+</div>
 
-    <!-- ── 1. TIPO DE BENEFICIÁRIO ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">👤</div>
-        <div>
-          <div class="section-title">Tipo de Beneficiário</div>
-          <div class="section-sub">Quem está solicitando a diária</div>
+<!-- ══════════════════════════════════════
+     FORMULÁRIO PRINCIPAL
+══════════════════════════════════════ -->
+<main class="main">
+<form id="form-diarias" novalidate>
+
+  <!-- ── 1. TIPO ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">👤</div>
+      <div><div class="sec-title">Tipo de Beneficiário</div><div class="sec-sub">Quem está solicitando</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="field" style="margin-bottom:16px;">
+        <div class="flabel">Selecione o tipo <button type="button" class="tip-btn" data-tip="B1">?</button></div>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="benef" value="B1"> 🏛️ Agente Público</label>
+          <label class="pill"><input type="radio" name="benef" value="B2"> 🤝 Colaborador Eventual</label>
+          <label class="pill"><input type="radio" name="benef" value="B3"> 🔗 Agente Público Externo</label>
         </div>
-        <span class="section-chevron">▾</span>
       </div>
-      <div class="section-body">
+      <div class="fgrid g2">
         <div class="field">
-          <div class="field-label">
-            Selecione o tipo
-            <button type="button" class="tip-btn" data-tip="B1">?</button>
-          </div>
-          <div class="pills-group">
-            <label class="pill">
-              <input type="radio" name="benef" value="B1">
-              🏛️ Agente Público
-            </label>
-            <label class="pill">
-              <input type="radio" name="benef" value="B2">
-              🤝 Colaborador Eventual
-            </label>
-            <label class="pill">
-              <input type="radio" name="benef" value="B3">
-              🔗 Agente Público Externo
-            </label>
-          </div>
+          <div class="flabel">Verba <button type="button" class="tip-btn" data-tip="VERBA">?</button></div>
+          <input type="text" id="f-VERBA" placeholder="Ex: 3390.33">
         </div>
-        <div class="fields-grid grid-2">
-          <div class="field">
-            <div class="field-label">Verba <button type="button" class="tip-btn" data-tip="VERBA">?</button></div>
-            <input type="text" id="f-VERBA" placeholder="Ex: 3390.33">
-          </div>
-          <div class="field">
-            <div class="field-label">Exercício</div>
-            <input type="text" id="f-EXERCICIO" placeholder="Ex: 2025">
-          </div>
+        <div class="field">
+          <div class="flabel">Exercício</div>
+          <input type="text" id="f-EXERCICIO" placeholder="2025">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── 2. DADOS PESSOAIS ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">🪪</div>
-        <div>
-          <div class="section-title">Dados Pessoais</div>
-          <div class="section-sub">Identificação do servidor</div>
+  <!-- ── 2. DADOS PESSOAIS ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">🪪</div>
+      <div><div class="sec-title">Dados Pessoais</div><div class="sec-sub">Identificação do servidor</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="fgrid g2">
+        <div class="field s2">
+          <div class="flabel">Nome Completo <button type="button" class="tip-btn" data-tip="NOME">?</button></div>
+          <input type="text" id="f-NOME" placeholder="Nome completo conforme documento">
         </div>
-        <span class="section-chevron">▾</span>
-      </div>
-      <div class="section-body">
-        <div class="fields-grid grid-2">
-          <div class="field span-2">
-            <div class="field-label">Nome Completo <button type="button" class="tip-btn" data-tip="NOME">?</button></div>
-            <input type="text" id="f-NOME" placeholder="Nome completo conforme documento">
-          </div>
-          <div class="field">
-            <div class="field-label">Data de Nascimento <button type="button" class="tip-btn" data-tip="NASCIMENTO">?</button></div>
-            <input type="text" id="f-NASCIMENTO" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
-          </div>
-          <div class="field">
-            <div class="field-label">Telefone <button type="button" class="tip-btn" data-tip="TEL">?</button></div>
-            <input type="text" id="f-TEL" data-mask="tel" placeholder="(38) 99999-9999" maxlength="15">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Endereço <button type="button" class="tip-btn" data-tip="ENDERECO">?</button></div>
-            <input type="text" id="f-ENDERECO" placeholder="Rua, número, bairro, cidade">
-          </div>
-          <div class="field">
-            <div class="field-label">RG <button type="button" class="tip-btn" data-tip="RG">?</button></div>
-            <input type="text" id="f-RG" placeholder="Nº do RG">
-          </div>
-          <div class="field">
-            <div class="field-label">CPF <button type="button" class="tip-btn" data-tip="CPF">?</button></div>
-            <input type="text" id="f-CPF" data-mask="cpf" placeholder="000.000.000-00" maxlength="14">
-            <div class="erro-msg" id="e-CPF">⚠ CPF inválido</div>
-          </div>
-          <div class="field span-2">
-            <div class="field-label">E-mail Institucional <button type="button" class="tip-btn" data-tip="EMAIL">?</button></div>
-            <input type="email" id="f-EMAIL" placeholder="servidor@prefeitura.gov.br">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Cargo / Função <button type="button" class="tip-btn" data-tip="CARGO">?</button></div>
-            <input type="text" id="f-CARGO" placeholder="Ex: Agente de Saúde Pública">
-          </div>
+        <div class="field">
+          <div class="flabel">Data de Nascimento <button type="button" class="tip-btn" data-tip="NASCIMENTO">?</button></div>
+          <input type="text" id="f-NASCIMENTO" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="field">
+          <div class="flabel">Telefone <button type="button" class="tip-btn" data-tip="TEL">?</button></div>
+          <input type="text" id="f-TEL" data-mask="tel" placeholder="(38) 99999-9999" maxlength="15">
+        </div>
+        <div class="field s2">
+          <div class="flabel">Endereço <button type="button" class="tip-btn" data-tip="ENDERECO">?</button></div>
+          <input type="text" id="f-ENDERECO" placeholder="Rua, número, bairro, cidade">
+        </div>
+        <div class="field">
+          <div class="flabel">RG <button type="button" class="tip-btn" data-tip="RG">?</button></div>
+          <input type="text" id="f-RG" placeholder="Nº do RG">
+        </div>
+        <div class="field">
+          <div class="flabel">CPF <button type="button" class="tip-btn" data-tip="CPF">?</button></div>
+          <input type="text" id="f-CPF" data-mask="cpf" placeholder="000.000.000-00" maxlength="14">
+          <div class="erro-msg" id="e-CPF">⚠ CPF inválido</div>
+        </div>
+        <div class="field s2">
+          <div class="flabel">E-mail Institucional <button type="button" class="tip-btn" data-tip="EMAIL">?</button></div>
+          <input type="email" id="f-EMAIL" placeholder="servidor@saude.gov.br">
+        </div>
+        <div class="field s2">
+          <div class="flabel">Cargo / Função <button type="button" class="tip-btn" data-tip="CARGO">?</button></div>
+          <input type="text" id="f-CARGO" placeholder="Ex: Agente de Saúde Pública">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── 3. DADOS BANCÁRIOS E FUNCIONAIS ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">🏦</div>
-        <div>
-          <div class="section-title">Dados Bancários e Funcionais</div>
-          <div class="section-sub">Para recebimento e registro</div>
+  <!-- ── 3. BANCO ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">🏦</div>
+      <div><div class="sec-title">Dados Bancários e Funcionais</div><div class="sec-sub">Para recebimento e registro</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="fgrid g3">
+        <div class="field">
+          <div class="flabel">Banco <button type="button" class="tip-btn" data-tip="BANCO">?</button></div>
+          <input type="text" id="f-BANCO" placeholder="Ex: Bradesco">
         </div>
-        <span class="section-chevron">▾</span>
-      </div>
-      <div class="section-body">
-        <div class="fields-grid grid-3">
-          <div class="field">
-            <div class="field-label">Banco <button type="button" class="tip-btn" data-tip="BANCO">?</button></div>
-            <input type="text" id="f-BANCO" placeholder="Ex: Bradesco">
-          </div>
-          <div class="field">
-            <div class="field-label">Agência <button type="button" class="tip-btn" data-tip="AG">?</button></div>
-            <input type="text" id="f-AG" placeholder="1234-5">
-          </div>
-          <div class="field">
-            <div class="field-label">Conta nº <button type="button" class="tip-btn" data-tip="CONTA">?</button></div>
-            <input type="text" id="f-CONTA" placeholder="12345-6">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Secretaria <button type="button" class="tip-btn" data-tip="SECRETARIA">?</button></div>
-            <input type="text" id="f-SECRETARIA" placeholder="Secretaria Municipal de...">
-          </div>
-          <div class="field">
-            <div class="field-label">Registro Funcional <button type="button" class="tip-btn" data-tip="REG">?</button></div>
-            <input type="text" id="f-REG" placeholder="Nº do registro">
-          </div>
+        <div class="field">
+          <div class="flabel">Agência <button type="button" class="tip-btn" data-tip="AG">?</button></div>
+          <input type="text" id="f-AG" placeholder="1234-5">
+        </div>
+        <div class="field">
+          <div class="flabel">Conta nº <button type="button" class="tip-btn" data-tip="CONTA">?</button></div>
+          <input type="text" id="f-CONTA" placeholder="12345-6">
+        </div>
+        <div class="field s2">
+          <div class="flabel">Secretaria <button type="button" class="tip-btn" data-tip="SECRETARIA">?</button></div>
+          <input type="text" id="f-SECRETARIA" placeholder="Secretaria Municipal de...">
+        </div>
+        <div class="field">
+          <div class="flabel">Registro Funcional <button type="button" class="tip-btn" data-tip="REG">?</button></div>
+          <input type="text" id="f-REG" placeholder="Nº do registro">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── 4. DADOS DA VIAGEM ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">✈️</div>
-        <div>
-          <div class="section-title">Dados da Viagem</div>
-          <div class="section-sub">Motivo, datas, destino e diárias</div>
+  <!-- ── 4. VIAGEM ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">✈️</div>
+      <div><div class="sec-title">Dados da Viagem</div><div class="sec-sub">Motivo, datas, destino e diárias</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="fgrid g2">
+        <div class="field s2">
+          <div class="flabel">Motivo da Viagem <button type="button" class="tip-btn" data-tip="MOTIVO">?</button></div>
+          <input type="text" id="f-MOTIVO" placeholder="Ex: Participar da 5ª Conferência Estadual de Saúde">
         </div>
-        <span class="section-chevron">▾</span>
-      </div>
-      <div class="section-body">
-        <div class="fields-grid grid-2">
-          <div class="field span-2">
-            <div class="field-label">Motivo da Viagem <button type="button" class="tip-btn" data-tip="MOTIVO">?</button></div>
-            <input type="text" id="f-MOTIVO" placeholder="Ex: Participar da 5ª Conferência Estadual de Saúde">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Objetivo / Assunto / Evento <button type="button" class="tip-btn" data-tip="OBJETIVO">?</button></div>
-            <textarea id="f-OBJETIVO" rows="2" placeholder="Descreva o objetivo completo da viagem..." style="resize:vertical;"></textarea>
-          </div>
-          <div class="field">
-            <div class="field-label">Data de Ida <button type="button" class="tip-btn" data-tip="DATAIDA">?</button></div>
-            <input type="text" id="f-DATAIDA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
-          </div>
-          <div class="field">
-            <div class="field-label">Data de Volta <button type="button" class="tip-btn" data-tip="DATAVOLTA">?</button></div>
-            <input type="text" id="f-DATAVOLTA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
-          </div>
-          <div class="field">
-            <div class="field-label">Qtd. de Diárias <button type="button" class="tip-btn" data-tip="QTD">?</button></div>
-            <input type="number" id="f-QTD" min="0.5" step="0.5" placeholder="Ex: 5">
-          </div>
-          <div class="field">
-            <div class="field-label">Destino <button type="button" class="tip-btn" data-tip="LOCAL">?</button></div>
-            <input type="text" id="f-LOCAL" placeholder="Ex: Belo Horizonte/MG">
-          </div>
-          <div class="field">
-            <div class="field-label">Faixa <button type="button" class="tip-btn" data-tip="FAIXA">?</button></div>
-            <select id="f-FAIXA">
-              <option value="">Selecione...</option>
-              <option value="I">Faixa I — Técnico Médio / Colaborador</option>
-              <option value="II">Faixa II — Técnico Superior / Chefe</option>
-              <option value="III">Faixa III — Secretário / Procurador</option>
-              <option value="IV">Faixa IV — Prefeito / Vice-Prefeito</option>
-            </select>
-          </div>
-          <div class="field">
-            <div class="field-label">Valor da Diária (R$)</div>
-            <input type="text" id="f-VDIARIA" data-mask="moeda" placeholder="0,00">
-          </div>
+        <div class="field s2">
+          <div class="flabel">Objetivo / Evento <button type="button" class="tip-btn" data-tip="OBJETIVO">?</button></div>
+          <textarea id="f-OBJETIVO" rows="2" placeholder="Descreva o objetivo completo…" style="resize:vertical;"></textarea>
+        </div>
+        <div class="field">
+          <div class="flabel">Data de Ida <button type="button" class="tip-btn" data-tip="DATAIDA">?</button></div>
+          <input type="text" id="f-DATAIDA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="field">
+          <div class="flabel">Data de Volta <button type="button" class="tip-btn" data-tip="DATAVOLTA">?</button></div>
+          <input type="text" id="f-DATAVOLTA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="field">
+          <div class="flabel">Qtd. de Diárias <button type="button" class="tip-btn" data-tip="QTD">?</button></div>
+          <input type="number" id="f-QTD" min="0.5" step="0.5" placeholder="Ex: 5">
+        </div>
+        <div class="field">
+          <div class="flabel">Destino <button type="button" class="tip-btn" data-tip="LOCAL">?</button></div>
+          <input type="text" id="f-LOCAL" placeholder="Ex: Belo Horizonte/MG">
+        </div>
+        <div class="field">
+          <div class="flabel">Faixa <button type="button" class="tip-btn" data-tip="FAIXA">?</button></div>
+          <select id="f-FAIXA">
+            <option value="">Selecione...</option>
+            <option value="I">Faixa I — Técnico Médio / Colaborador</option>
+            <option value="II">Faixa II — Técnico Superior / Chefe</option>
+            <option value="III">Faixa III — Secretário / Procurador</option>
+            <option value="IV">Faixa IV — Prefeito / Vice-Prefeito</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="flabel">Valor da Diária (R$)</div>
+          <input type="text" id="f-VDIARIA" data-mask="moeda" placeholder="0,00">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── 5. TRANSPORTE E HORÁRIOS ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">🚌</div>
-        <div>
-          <div class="section-title">Transporte e Horários</div>
-          <div class="section-sub">Meio de transporte, horários e passagens</div>
+  <!-- ── 5. TRANSPORTE ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">🚌</div>
+      <div><div class="sec-title">Transporte e Horários</div><div class="sec-sub">Meio, horários e passagens</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="field" style="margin-bottom:16px;">
+        <div class="flabel">Meio de Transporte <button type="button" class="tip-btn" data-tip="M1">?</button></div>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="transp" value="M1"> ✈️ Aéreo</label>
+          <label class="pill"><input type="radio" name="transp" value="M2"> 🚌 Rodoviário</label>
+          <label class="pill"><input type="radio" name="transp" value="M3"> 🚗 Veículo Oficial</label>
+          <label class="pill"><input type="radio" name="transp" value="M4"> 🚘 Veículo Próprio</label>
         </div>
-        <span class="section-chevron">▾</span>
       </div>
-      <div class="section-body">
-        <div class="field" style="margin-bottom:16px;">
-          <div class="field-label">Meio de Transporte <button type="button" class="tip-btn" data-tip="M1">?</button></div>
-          <div class="pills-group">
-            <label class="pill"><input type="radio" name="transp" value="M1"> ✈️ Aéreo</label>
-            <label class="pill"><input type="radio" name="transp" value="M2"> 🚌 Rodoviário</label>
-            <label class="pill"><input type="radio" name="transp" value="M3"> 🚗 Veículo Oficial</label>
-            <label class="pill"><input type="radio" name="transp" value="M4"> 🚘 Veículo Próprio</label>
-          </div>
+      <div class="fgrid g2">
+        <div class="field">
+          <div class="flabel">Saída (data e hora) <button type="button" class="tip-btn" data-tip="IDA">?</button></div>
+          <input type="text" id="f-IDA" placeholder="08/06/2025 às 22:00">
+          <div class="hint">Montes Claros → destino</div>
         </div>
-        <div class="fields-grid grid-2">
-          <div class="field">
-            <div class="field-label">Saída (data e hora) <button type="button" class="tip-btn" data-tip="IDA">?</button></div>
-            <input type="text" id="f-IDA" placeholder="Ex: 08/06/2025 às 22:00">
-            <div class="hint">Montes Claros → destino</div>
-          </div>
-          <div class="field">
-            <div class="field-label">Retorno (data e hora) <button type="button" class="tip-btn" data-tip="VOLTA">?</button></div>
-            <input type="text" id="f-VOLTA" placeholder="Ex: 13/06/2025 às 03:00">
-            <div class="hint">Destino → Montes Claros</div>
-          </div>
-          <div class="field">
-            <div class="field-label">Passagem Ida (R$) <button type="button" class="tip-btn" data-tip="RSIDA">?</button></div>
-            <input type="text" id="f-RSIDA" data-mask="moeda" placeholder="0,00">
-          </div>
-          <div class="field">
-            <div class="field-label">Passagem Volta (R$) <button type="button" class="tip-btn" data-tip="RSVOLTA">?</button></div>
-            <input type="text" id="f-RSVOLTA" data-mask="moeda" placeholder="0,00">
-          </div>
-          <div class="field">
-            <div class="field-label">VALOR TOTAL (R$) <button type="button" class="tip-btn" data-tip="VT">?</button></div>
-            <input type="text" id="f-VT" data-mask="moeda" placeholder="0,00" style="font-weight:700;font-size:15px;">
-          </div>
-          <div class="field">
-            <div class="field-label">Data do Formulário <button type="button" class="tip-btn" data-tip="DATA">?</button></div>
-            <input type="text" id="f-DATA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
-          </div>
+        <div class="field">
+          <div class="flabel">Retorno (data e hora) <button type="button" class="tip-btn" data-tip="VOLTA">?</button></div>
+          <input type="text" id="f-VOLTA" placeholder="13/06/2025 às 03:00">
+          <div class="hint">Destino → Montes Claros</div>
+        </div>
+        <div class="field">
+          <div class="flabel">Passagem Ida (R$) <button type="button" class="tip-btn" data-tip="RSIDA">?</button></div>
+          <input type="text" id="f-RSIDA" data-mask="moeda" placeholder="0,00">
+        </div>
+        <div class="field">
+          <div class="flabel">Passagem Volta (R$) <button type="button" class="tip-btn" data-tip="RSVOLTA">?</button></div>
+          <input type="text" id="f-RSVOLTA" data-mask="moeda" placeholder="0,00">
+        </div>
+        <div class="field">
+          <div class="flabel" style="font-size:11px;color:var(--navy);">💰 Valor Total (R$) <button type="button" class="tip-btn" data-tip="VT">?</button></div>
+          <input type="text" id="f-VT" data-mask="moeda" placeholder="0,00" style="font-weight:700;font-size:15px;">
+        </div>
+        <div class="field">
+          <div class="flabel">Data do Formulário <button type="button" class="tip-btn" data-tip="DATA">?</button></div>
+          <input type="text" id="f-DATA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── 6. CHEFIA ── -->
-    <div class="form-section">
-      <div class="section-header">
-        <div class="section-icon">👔</div>
-        <div>
-          <div class="section-title">Chefia Autorizadora</div>
-          <div class="section-sub">Quem vai assinar a autorização</div>
+  <!-- ── 6. CHEFIA ── -->
+  <div class="form-section">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="sec-icon">👔</div>
+      <div><div class="sec-title">Chefia Autorizadora</div><div class="sec-sub">Quem vai assinar a autorização</div></div>
+      <span class="sec-chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="fgrid g2">
+        <div class="field s2">
+          <div class="flabel">Nome do Chefe <button type="button" class="tip-btn" data-tip="CHEFE">?</button></div>
+          <input type="text" id="f-CHEFE" placeholder="Nome completo">
         </div>
-        <span class="section-chevron">▾</span>
-      </div>
-      <div class="section-body">
-        <div class="fields-grid grid-2">
-          <div class="field span-2">
-            <div class="field-label">Nome do Chefe <button type="button" class="tip-btn" data-tip="CHEFE">?</button></div>
-            <input type="text" id="f-CHEFE" placeholder="Nome completo do chefe imediato">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Cargo do Chefe <button type="button" class="tip-btn" data-tip="FUNCAO">?</button></div>
-            <input type="text" id="f-FUNCAO" placeholder="Ex: Presidente do Conselho Municipal de Saúde">
-          </div>
-          <div class="field span-2">
-            <div class="field-label">Departamento <button type="button" class="tip-btn" data-tip="DEPARTAMENTO">?</button></div>
-            <input type="text" id="f-DEPARTAMENTO" placeholder="Ex: Conselho Municipal de Saúde de Montes Claros">
-          </div>
+        <div class="field s2">
+          <div class="flabel">Cargo do Chefe <button type="button" class="tip-btn" data-tip="FUNCAO">?</button></div>
+          <input type="text" id="f-FUNCAO" placeholder="Ex: Presidente do Conselho Municipal de Saúde">
+        </div>
+        <div class="field s2">
+          <div class="flabel">Departamento <button type="button" class="tip-btn" data-tip="DEPARTAMENTO">?</button></div>
+          <input type="text" id="f-DEPARTAMENTO" placeholder="Ex: Conselho Municipal de Saúde de Montes Claros">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── AÇÃO FINAL ── -->
-    <div class="action-bar">
-      <div class="action-bar-left">
-        <div>
-          <div class="field-label" style="margin-bottom:6px;">Formato do documento</div>
-          <div class="pills-group">
-            <label class="pill selected"><input type="radio" name="formato" value="pdf" checked> 📄 PDF</label>
-            <label class="pill"><input type="radio" name="formato" value="doc"> 📝 Google Doc</label>
-          </div>
+  <!-- ── AÇÃO FINAL ── -->
+  <div class="action-bar">
+    <div class="action-left">
+      <div>
+        <div class="flabel" style="margin-bottom:7px;">Formato do documento</div>
+        <div class="pills">
+          <label class="pill sel"><input type="radio" name="formato" value="pdf" checked> 📄 PDF</label>
+          <label class="pill"><input type="radio" name="formato" value="doc"> 📝 Google Doc</label>
         </div>
       </div>
-      <div class="action-bar-right">
-        <button type="button" class="btn btn-danger" onclick="limparFormulario()">🗑️ Limpar</button>
-        <button type="submit" class="btn btn-verde" id="btn-gerar" style="padding:14px 28px;font-size:15px;">
-          ✨ Gerar Documento
-        </button>
-      </div>
     </div>
-
-    <!-- ── RESULTADO ── -->
-    <div class="resultado-box" id="resultado-box" style="margin-top:20px;">
-      <div class="resultado-icon">🎉</div>
-      <div class="resultado-title">Documento gerado!</div>
-      <div class="resultado-sub" id="resultado-nome">Seu documento está pronto no Google Drive.</div>
-      <div class="resultado-btns">
-        <a id="resultado-link" href="#" target="_blank" class="btn btn-primary">📂 Abrir no Drive</a>
-        <button type="button" id="btn-download" class="btn btn-verde">⬇️ Baixar</button>
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('resultado-box').classList.remove('visible')">✕ Fechar</button>
-      </div>
+    <div class="action-right">
+      <button type="button" class="btn btn-ghost" onclick="abrirModalPerfil('salvar')">💾 Salvar Perfil</button>
+      <button type="button" class="btn btn-danger" onclick="limparFormulario()">🗑️ Limpar</button>
+      <button type="submit" class="btn btn-primary btn-lg" id="btn-gerar">✨ Gerar Documento</button>
     </div>
+  </div>
 
-  </form>
+  <!-- ── RESULTADO ── -->
+  <div class="resultado" id="resultado">
+    <div class="resultado-icon">🎉</div>
+    <div class="resultado-title">Documento gerado!</div>
+    <div class="resultado-sub" id="resultado-sub">Seu documento está pronto no Google Drive.</div>
+    <div class="resultado-btns">
+      <a id="resultado-link" href="#" target="_blank" class="btn btn-green">📂 Abrir no Drive</a>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('resultado').classList.remove('visible')">✕ Fechar</button>
+    </div>
+  </div>
+
+</form>
 </main>
 
-<!-- ── RODAPÉ ── -->
-<footer class="app-footer">
-  <img src="https://i.ibb.co/TxHFTCjv/Logotipo-CMSMOC-2025-A4.png" alt="Logo CMS Montes Claros">
-  Conselho Municipal de Saúde de Montes Claros · CMS Inteligente · 2025<br>
-  Decreto Municipal nº 2.620/2009 — Concessão de Diárias
+<!-- ══ RODAPÉ ══ -->
+<div class="cms-stripe"></div>
+<footer>
+  <img src="https://i.ibb.co/TxHFTCjv/Logotipo-CMSMOC-2025-A4.png" alt="CMS Montes Claros">
+  <strong>Conselho Municipal de Saúde de Montes Claros — MG</strong><br>
+  CMS Inteligente · Decreto Municipal nº 2.620/2009 · 2025
 </footer>
 
-<script type="module" src="js/app.js"></script>
+<!-- ══════════════════════════════════════
+     MODAL: CARREGAR PERFIL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-carregar">
+  <div class="modal">
+    <div class="modal-title">👤 Carregar Perfil Salvo</div>
+    <p class="modal-sub">Digite seu CPF para buscar seus dados salvos. Se você definiu um PIN, ele será solicitado em seguida.</p>
+    <div class="modal-field">
+      <label>CPF</label>
+      <input type="text" id="mc-cpf" data-mask="cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
+    </div>
+    <div id="mc-pin-area" style="display:none;">
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;">Digite seu PIN de 4 dígitos</p>
+      <div class="pin-dots" id="mc-dots">
+        <div class="pin-dot" id="mcd-0"></div><div class="pin-dot" id="mcd-1"></div>
+        <div class="pin-dot" id="mcd-2"></div><div class="pin-dot" id="mcd-3"></div>
+      </div>
+      <div class="pin-pad" id="mc-pad"></div>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-outline" onclick="fecharModal('modal-carregar')">Cancelar</button>
+      <button type="button" class="btn btn-navy" id="mc-btn-buscar" onclick="buscarPerfil()">Buscar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: SALVAR PERFIL ══ -->
+<div class="modal-overlay" id="modal-salvar">
+  <div class="modal">
+    <div class="modal-title">💾 Salvar Perfil</div>
+    <div class="info-box">
+      <strong>O que é salvo no perfil?</strong><br>
+      Seus dados pessoais fixos: nome, CPF, cargo, banco, secretaria e dados da chefia. Os dados da viagem (datas, motivo, valores) <em>não são salvos</em> — esses mudam a cada solicitação.<br><br>
+      <strong>PIN de 4 dígitos (opcional):</strong> se não quiser que qualquer pessoa com seu CPF acesse seu perfil, defina um PIN. Sem PIN, qualquer um com seu CPF pode carregar seus dados.
+    </div>
+    <div class="modal-field">
+      <label>CPF (identificador do perfil)</label>
+      <input type="text" id="ms-cpf" data-mask="cpf" placeholder="000.000.000-00" maxlength="14" readonly style="background:var(--off);">
+    </div>
+    <div style="margin-bottom:12px;">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Escolha um PIN de 4 dígitos (opcional):</p>
+      <div class="pin-dots" id="ms-dots">
+        <div class="pin-dot" id="msd-0"></div><div class="pin-dot" id="msd-1"></div>
+        <div class="pin-dot" id="msd-2"></div><div class="pin-dot" id="msd-3"></div>
+      </div>
+      <div class="pin-pad" id="ms-pad"></div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px;">Deixe em branco para salvar sem PIN (só CPF necessário para carregar)</p>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-outline" onclick="fecharModal('modal-salvar')">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="salvarPerfilConfirmar()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwY5zlWPiUsAgfhXAblSkzBW6kW5foenyFmCtPrW0KJeT_28AmCD6O-xVgOqqEc87nePw/exec';
+const LS_KEY  = 'cms_diarias_rascunho';
+
+// Campos de PERFIL (permanentes) — salvos no GAS
+const CAMPOS_PERFIL = ['NOME','CPF','NASCIMENTO','TEL','ENDERECO','RG','EMAIL','CARGO',
+                       'BANCO','AG','CONTA','SECRETARIA','REG','VERBA','CHEFE','FUNCAO','DEPARTAMENTO'];
+// Campos de VIAGEM (temporários) — só localStorage
+const CAMPOS_VIAGEM = ['MOTIVO','OBJETIVO','DATAIDA','DATAVOLTA','QTD','LOCAL','FAIXA',
+                       'VDIARIA','IDA','VOLTA','RSIDA','RSVOLTA','VT','DATA','EXERCICIO'];
+
+const TODOS = [...CAMPOS_PERFIL, ...CAMPOS_VIAGEM];
+
+// Dicas por tag
+const DICAS = {
+  B1:'Marque se for Agente Público do quadro efetivo ou comissionado do Município.',
+  B2:'Marque se for Colaborador Eventual (sem vínculo permanente).',
+  B3:'Marque se for Agente Público de outra entidade pública lotado na Prefeitura.',
+  VERBA:'Código orçamentário. Normalmente 3390.33 para diárias.',
+  NOME:'Nome completo conforme documento de identidade.',
+  NASCIMENTO:'Data de nascimento no formato DD/MM/AAAA.',
+  TEL:'Telefone com DDD. Preferencialmente celular.',
+  ENDERECO:'Endereço residencial completo.',
+  RG:'Número do Registro Geral.',
+  CPF:'CPF no formato 000.000.000-00. Validado automaticamente.',
+  EMAIL:'E-mail institucional para contato.',
+  CARGO:'Cargo ou função exercida na data da viagem.',
+  BANCO:'Nome do banco para depósito das diárias.',
+  AG:'Número da agência com dígito verificador.',
+  CONTA:'Número da conta corrente com dígito verificador.',
+  SECRETARIA:'Secretaria Municipal à qual o servidor está vinculado.',
+  REG:'Número do Registro Funcional do servidor.',
+  MOTIVO:'Título resumido do motivo. Ex: Participar do Congresso Nacional de Saúde.',
+  DATAIDA:'Data de partida. Formato DD/MM/AAAA.',
+  DATAVOLTA:'Data de retorno. Formato DD/MM/AAAA.',
+  QTD:'6h–12h = 0,5 diária. Acima de 12h = 1 diária.',
+  LOCAL:'Cidade e estado de destino. Ex: Belo Horizonte/MG.',
+  FAIXA:'Conforme Decreto 2.620/2009: I, II, III ou IV.',
+  OBJETIVO:'Descrição detalhada do objetivo e nome completo do evento.',
+  M1:'Marque se o transporte for avião.',
+  M2:'Marque se for ônibus, van ou carro.',
+  M3:'Marque se for veículo da Prefeitura.',
+  M4:'Marque se for veículo próprio. Exige autorização da Secretaria de Administração.',
+  IDA:'Data e hora exata de embarque. Ex: 08/06/2025 às 22:00.',
+  VOLTA:'Data e hora exata de desembarque. Ex: 13/06/2025 às 03:00.',
+  RSIDA:'Valor da passagem de ida em reais.',
+  RSVOLTA:'Valor da passagem de volta em reais.',
+  VT:'Soma de todas as passagens + diárias.',
+  DATA:'Data de preenchimento. Aparece também no Termo de Responsabilidade.',
+  CHEFE:'Nome completo do chefe imediato que autorizará.',
+  FUNCAO:'Cargo do chefe autorizador.',
+  DEPARTAMENTO:'Setor do chefe autorizador.',
+};
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  aplicarMascaras();
+  iniciarTooltips();
+  carregarRascunho();
+  preencherDataHoje();
+  configurarPills();
+  configurarProgresso();
+
+  const form = document.getElementById('form-diarias');
+  form.addEventListener('submit', e => { e.preventDefault(); gerarDocumento(); });
+
+  // Auto-save no localStorage a cada input (rascunho)
+  let timer;
+  document.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(salvarRascunho, 600); });
+  document.addEventListener('change', () => salvarRascunho());
+
+  // Service Worker
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+});
+
+// ═══════════════════════════════════════════════════
+// RASCUNHO (localStorage — automático, silencioso)
+// ═══════════════════════════════════════════════════
+function salvarRascunho() {
+  const d = coletarTodosCampos();
+  localStorage.setItem(LS_KEY, JSON.stringify(d));
+}
+
+function carregarRascunho() {
+  const raw = localStorage.getItem(LS_KEY);
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    aplicarDadosNoForm(d);
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════
+// COLETA E APLICAÇÃO DE DADOS
+// ═══════════════════════════════════════════════════
+function coletarTodosCampos() {
+  const d = {};
+  TODOS.forEach(c => { const el=document.getElementById('f-'+c); if(el) d[c]=el.value; });
+  d._benef  = document.querySelector('.pill.sel input[name="benef"]')?.value  || '';
+  d._transp = document.querySelector('.pill.sel input[name="transp"]')?.value || '';
+  d._formato = document.querySelector('.pill.sel input[name="formato"]')?.value || 'pdf';
+  return d;
+}
+
+function coletarSoPerfil() {
+  const d = {};
+  CAMPOS_PERFIL.forEach(c => { const el=document.getElementById('f-'+c); if(el) d[c]=el.value.trim(); });
+  d._benef = document.querySelector('.pill.sel input[name="benef"]')?.value || '';
+  return d;
+}
+
+function coletarParaDoc() {
+  const d = coletarTodosCampos();
+  const benef  = d._benef;
+  const transp = d._transp;
+  d.B1=benef==='B1'?'X':''; d.B2=benef==='B2'?'X':''; d.B3=benef==='B3'?'X':'';
+  d.M1=transp==='M1'?'X':''; d.M2=transp==='M2'?'X':''; d.M3=transp==='M3'?'X':''; d.M4=transp==='M4'?'X':'';
+  return d;
+}
+
+function aplicarDadosNoForm(d) {
+  TODOS.forEach(c => {
+    const el = document.getElementById('f-'+c);
+    if (el && d[c] !== undefined) el.value = d[c];
+  });
+  if (d._benef)   selecionarPill('benef',  d._benef);
+  if (d._transp)  selecionarPill('transp', d._transp);
+  if (d._formato) selecionarPill('formato', d._formato);
+}
+
+// ═══════════════════════════════════════════════════
+// SISTEMA DE PERFIL — PIN
+// ═══════════════════════════════════════════════════
+let pinBuffer = { ms: '', mc: '' };
+
+function renderPinPad(prefixo, onDigit, onDel) {
+  const pad = document.getElementById(prefixo + '-pad');
+  if (!pad) return;
+  pad.innerHTML = '';
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  keys.forEach(k => {
+    const btn = document.createElement('div');
+    btn.className = 'pin-key' + (k === '' ? ' empty' : '') + (k === '⌫' ? ' del' : '');
+    btn.textContent = k;
+    if (k !== '') {
+      btn.onclick = () => k === '⌫' ? onDel() : onDigit(k);
+    }
+    pad.appendChild(btn);
+  });
+}
+
+function atualizarDots(prefixo, pin) {
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById(prefixo + '-' + i);
+    if (dot) dot.classList.toggle('filled', i < pin.length);
+  }
+}
+
+// Modal Salvar
+function abrirModalPerfil(modo) {
+  if (modo === 'salvar') {
+    const cpfEl = document.getElementById('f-CPF');
+    document.getElementById('ms-cpf').value = cpfEl?.value || '';
+    pinBuffer.ms = '';
+    atualizarDots('msd', '');
+    renderPinPad('ms',
+      (k) => {
+        if (pinBuffer.ms.length < 4) {
+          pinBuffer.ms += k;
+          atualizarDots('msd', pinBuffer.ms);
+        }
+      },
+      () => {
+        pinBuffer.ms = pinBuffer.ms.slice(0, -1);
+        atualizarDots('msd', pinBuffer.ms);
+      }
+    );
+    abrirModal('modal-salvar');
+  } else {
+    pinBuffer.mc = '';
+    atualizarDots('mcd', '');
+    document.getElementById('mc-cpf').value = '';
+    document.getElementById('mc-pin-area').style.display = 'none';
+    document.getElementById('mc-btn-buscar').style.display = 'flex';
+    abrirModal('modal-carregar');
+  }
+}
+
+async function salvarPerfilConfirmar() {
+  const cpf = document.getElementById('ms-cpf').value.replace(/\D/g,'');
+  if (cpf.length !== 11) { toast('Informe o CPF no formulário antes de salvar.', 'err'); return; }
+  const perfil = coletarSoPerfil();
+  const pin    = pinBuffer.ms || ''; // pode ser vazio
+
+  try {
+    const resp = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'salvarPerfil', cpf, pin, perfil })
+    });
+    const r = await resp.json();
+    if (r.erro) throw new Error(r.erro);
+    fecharModal('modal-salvar');
+    toast('✅ Perfil salvo com sucesso!', 'ok');
+  } catch(e) {
+    toast('❌ Erro ao salvar: ' + e.message, 'err');
+  }
+}
+
+async function buscarPerfil() {
+  const cpf = document.getElementById('mc-cpf').value.replace(/\D/g,'');
+  if (cpf.length !== 11) { toast('CPF inválido.', 'err'); return; }
+
+  // Primeiro verifica se tem PIN
+  const r1 = await fetch(GAS_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'verificarPIN', cpf })
+  }).then(r=>r.json()).catch(()=>({erro:'Sem conexão'}));
+
+  if (r1.erro) { toast('❌ ' + r1.erro, 'err'); return; }
+
+  if (r1.temPIN) {
+    // Mostra teclado PIN
+    document.getElementById('mc-pin-area').style.display = 'block';
+    document.getElementById('mc-btn-buscar').style.display = 'none';
+    renderPinPad('mc',
+      async (k) => {
+        if (pinBuffer.mc.length < 4) {
+          pinBuffer.mc += k;
+          atualizarDots('mcd', pinBuffer.mc);
+          if (pinBuffer.mc.length === 4) await carregarPerfilComPIN(cpf, pinBuffer.mc);
+        }
+      },
+      () => { pinBuffer.mc = pinBuffer.mc.slice(0,-1); atualizarDots('mcd', pinBuffer.mc); }
+    );
+  } else {
+    // Sem PIN — busca direto
+    await carregarPerfilComPIN(cpf, '');
+  }
+}
+
+async function carregarPerfilComPIN(cpf, pin) {
+  try {
+    const resp = await fetch(GAS_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'carregarPerfil', cpf, pin })
+    });
+    const r = await resp.json();
+    if (r.erro) { toast('❌ ' + r.erro, 'err'); pinBuffer.mc=''; atualizarDots('mcd',''); return; }
+    fecharModal('modal-carregar');
+    aplicarDadosNoForm(r.perfil);
+    salvarRascunho();
+    // Mostra banner
+    const banner = document.getElementById('perfil-banner');
+    document.getElementById('perfil-banner-txt').textContent = `Perfil de ${r.perfil.NOME || 'servidor'} carregado.`;
+    banner.classList.remove('hidden');
+    toast('✅ Perfil carregado!', 'ok');
+  } catch(e) {
+    toast('❌ Erro: ' + e.message, 'err');
+    pinBuffer.mc=''; atualizarDots('mcd','');
+  }
+}
+
+function limparPerfil() {
+  document.getElementById('perfil-banner').classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════════════
+// GERAR DOCUMENTO
+// ═══════════════════════════════════════════════════
+async function gerarDocumento() {
+  const formato = document.querySelector('.pill.sel input[name="formato"]')?.value || 'pdf';
+  const dados   = coletarParaDoc();
+  const btn     = document.getElementById('btn-gerar');
+  btn.disabled  = true;
+  document.getElementById('overlay-loading').classList.add('visible');
+
+  try {
+    const resp = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'gerarDiarias', dados, formato })
+    });
+    const r = await resp.json();
+    if (r.erro) throw new Error(r.erro);
+    document.getElementById('overlay-loading').classList.remove('visible');
+    btn.disabled = false;
+    document.getElementById('resultado-link').href = r.url;
+    document.getElementById('resultado-sub').textContent = r.nome || 'Documento gerado com sucesso!';
+    document.getElementById('resultado').classList.add('visible');
+    document.getElementById('resultado').scrollIntoView({behavior:'smooth',block:'center'});
+  } catch(e) {
+    document.getElementById('overlay-loading').classList.remove('visible');
+    btn.disabled = false;
+    toast('❌ Erro: ' + e.message, 'err');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// UTILITÁRIOS
+// ═══════════════════════════════════════════════════
+function abrirModal(id)  { document.getElementById(id).classList.add('visible'); }
+function fecharModal(id) { document.getElementById(id).classList.remove('visible'); }
+
+function selecionarPill(grupo, valor) {
+  document.querySelectorAll(`input[name="${grupo}"]`).forEach(i => {
+    i.closest('.pill')?.classList.toggle('sel', i.value === valor);
+  });
+}
+
+function configurarPills() {
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const name = pill.querySelector('input')?.name;
+      if (!name) return;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(i => i.closest('.pill')?.classList.remove('sel'));
+      pill.classList.add('sel');
+      salvarRascunho();
+    });
+  });
+}
+
+function toggleSec(header) {
+  const body = header.nextElementSibling;
+  const c = body.classList.toggle('collapsed');
+  header.classList.toggle('collapsed', c);
+}
+
+function preencherDataHoje() {
+  const el = document.getElementById('f-DATA');
+  if (el && !el.value) {
+    const h=new Date(), s=n=>String(n).padStart(2,'0');
+    el.value = `${s(h.getDate())}/${s(h.getMonth()+1)}/${h.getFullYear()}`;
+  }
+}
+
+function limparFormulario() {
+  if (!confirm('Limpar todos os dados do formulário?')) return;
+  localStorage.removeItem(LS_KEY);
+  TODOS.forEach(c => { const el=document.getElementById('f-'+c); if(el) el.value=''; });
+  document.querySelectorAll('.pill.sel').forEach(p => p.classList.remove('sel'));
+  // Re-seleciona PDF
+  document.querySelector('input[name="formato"][value="pdf"]')?.closest('.pill')?.classList.add('sel');
+  preencherDataHoje();
+  document.getElementById('resultado').classList.remove('visible');
+  document.getElementById('perfil-banner').classList.add('hidden');
+  toast('🗑️ Formulário limpo', 'warn');
+}
+
+function configurarProgresso() {
+  const fill = document.getElementById('progress-fill');
+  if (!fill) return;
+  const atualizar = () => {
+    let total=0, preen=0;
+    TODOS.forEach(c => {
+      total++;
+      const el=document.getElementById('f-'+c);
+      if (el && el.value.trim()) preen++;
+    });
+    fill.style.width = Math.round((preen/total)*100) + '%';
+  };
+  document.addEventListener('input', atualizar);
+  document.addEventListener('change', atualizar);
+}
+
+function toast(msg, tipo='info') {
+  const w = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className = `toast ${tipo}`;
+  t.textContent = msg;
+  w.appendChild(t);
+  setTimeout(()=>t.remove(), 3500);
+}
+
+// ═══════════════════════════════════════════════════
+// TOOLTIPS
+// ═══════════════════════════════════════════════════
+let dicasOn = localStorage.getItem('cms_dicas') !== 'off';
+const bubble = document.getElementById('tooltip-bubble');
+
+function iniciarTooltips() {
+  atualizarToggle();
+  document.addEventListener('mousemove', e => {
+    if (!dicasOn || !bubble.classList.contains('visible')) return;
+    let top = e.clientY - bubble.offsetHeight - 14;
+    let left = e.clientX + 14;
+    if (top < 8) top = e.clientY + 14;
+    if (left + bubble.offsetWidth > window.innerWidth - 8) left = e.clientX - bubble.offsetWidth - 14;
+    bubble.style.top = top+'px'; bubble.style.left = left+'px';
+  });
+  document.addEventListener('mouseover', e => {
+    if (!dicasOn) return;
+    const btn = e.target.closest('[data-tip]');
+    if (!btn || !DICAS[btn.dataset.tip]) return;
+    bubble.textContent = DICAS[btn.dataset.tip];
+    bubble.classList.add('visible');
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest('[data-tip]')) bubble.classList.remove('visible');
+  });
+}
+
+function toggleDicas() {
+  dicasOn = !dicasOn;
+  localStorage.setItem('cms_dicas', dicasOn ? 'on' : 'off');
+  if (!dicasOn) bubble.classList.remove('visible');
+  atualizarToggle();
+  document.querySelectorAll('.tip-btn').forEach(b => b.classList.toggle('hidden', !dicasOn));
+}
+window.toggleDicas = toggleDicas;
+
+function atualizarToggle() {
+  const tog = document.getElementById('tip-toggle');
+  if (tog) tog.classList.toggle('on', dicasOn);
+  document.querySelectorAll('.tip-btn').forEach(b => b.classList.toggle('hidden', !dicasOn));
+}
+
+// ═══════════════════════════════════════════════════
+// MÁSCARAS
+// ═══════════════════════════════════════════════════
+function aplicarMascaras() {
+  document.querySelectorAll('[data-mask="cpf"]').forEach(el => {
+    el.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,11);
+      if (v.length>9) v=v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+      else if (v.length>6) v=v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+      else if (v.length>3) v=v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+      e.target.value = v;
+    });
+  });
+  document.querySelectorAll('[data-mask="tel"]').forEach(el => {
+    el.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,11);
+      if (v.length>10) v=v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+      else if (v.length>6) v=v.replace(/(\d{2})(\d{4,5})(\d{0,4})/,'($1) $2-$3');
+      else if (v.length>2) v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+      e.target.value = v;
+    });
+  });
+  document.querySelectorAll('[data-mask="data"]').forEach(el => {
+    el.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,8);
+      if (v.length>4) v=v.replace(/(\d{2})(\d{2})(\d{1,4})/,'$1/$2/$3');
+      else if (v.length>2) v=v.replace(/(\d{2})(\d{1,2})/,'$1/$2');
+      e.target.value = v;
+    });
+  });
+  document.querySelectorAll('[data-mask="moeda"]').forEach(el => {
+    el.placeholder = '0,00';
+    el.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'');
+      if (!v) { e.target.value=''; return; }
+      e.target.value = (parseInt(v)/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    });
+  });
+  // Aplica máscara CPF nos modais também
+  document.querySelectorAll('#mc-cpf, #ms-cpf').forEach(el => {
+    el.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,11);
+      if (v.length>9) v=v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+      else if (v.length>6) v=v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+      else if (v.length>3) v=v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+      e.target.value = v;
+    });
+  });
+}
+
+// Expõe funções para onclick inline
+window.toggleSec = toggleSec;
+window.abrirModalPerfil = abrirModalPerfil;
+window.fecharModal = fecharModal;
+window.buscarPerfil = buscarPerfil;
+window.salvarPerfilConfirmar = salvarPerfilConfirmar;
+window.limparFormulario = limparFormulario;
+window.limparPerfil = limparPerfil;
+</script>
 </body>
 </html>
