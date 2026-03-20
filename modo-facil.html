@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a73e8">
+  <title>Solicitar Diárias — Modo Fácil · CMS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/modo-facil.css">
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="mf-overlay" id="mf-overlay">
+  <div class="mf-spinner"></div>
+  <div class="mf-loading-text">Criando seu documento…</div>
+  <div class="mf-loading-sub">Por favor, aguarde alguns segundos</div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="tooltip-bubble" id="tooltip-bubble"></div>
+
+<!-- ════════════ HEADER ════════════ -->
+<header class="mf-header">
+  <div class="mf-brand">
+    <span class="mf-brand-icon">📋</span>
+    <div>
+      <div class="mf-brand-title">Solicitar Diárias</div>
+      <div class="mf-brand-sub">Modo Fácil — passo a passo</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="mf-tooltip-toggle" id="btn-tooltip-toggle" onclick="toggleTooltips()">💡 Dicas: ON</button>
+    <a href="index.html" class="mf-btn-padrao">← Versão Padrão</a>
+  </div>
+</header>
+
+<!-- STEPS -->
+<div class="mf-steps" id="mf-steps">
+  <div class="mf-step active" id="mfstep-1"><span class="mf-step-num">1</span> Quem sou</div>
+  <div class="mf-step"        id="mfstep-2"><span class="mf-step-num">2</span> Meus dados</div>
+  <div class="mf-step"        id="mfstep-3"><span class="mf-step-num">3</span> Banco</div>
+  <div class="mf-step"        id="mfstep-4"><span class="mf-step-num">4</span> A viagem</div>
+  <div class="mf-step"        id="mfstep-5"><span class="mf-step-num">5</span> Transporte</div>
+  <div class="mf-step"        id="mfstep-6"><span class="mf-step-num">6</span> Chefia</div>
+  <div class="mf-step"        id="mfstep-7"><span class="mf-step-num">7</span> Gerar</div>
+</div>
+
+<!-- ════════════ CONTEÚDO ════════════ -->
+<div class="mf-content">
+
+  <!-- ── TELA 1: TIPO ── -->
+  <div class="mf-screen active" id="mfscreen-1">
+    <div class="mf-card">
+      <div class="mf-card-title">👤 Quem está solicitando?</div>
+      <div class="mf-card-sub">Selecione a opção que melhor descreve sua situação</div>
+
+      <div class="mf-field">
+        <div class="mf-pills">
+          <label class="mf-pill" id="mfpill-B1">
+            <input type="radio" name="benef" value="B1">
+            <span class="pill-icon">🏛️</span>
+            Sou Servidor Público
+          </label>
+          <label class="mf-pill" id="mfpill-B2">
+            <input type="radio" name="benef" value="B2">
+            <span class="pill-icon">🤝</span>
+            Sou Colaborador Eventual
+          </label>
+          <label class="mf-pill" id="mfpill-B3">
+            <input type="radio" name="benef" value="B3">
+            <span class="pill-icon">🔗</span>
+            Sou de outra entidade
+          </label>
+        </div>
+      </div>
+
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Código da Verba <button class="tip-btn" data-tip="VERBA">?</button></div>
+          <input type="text" id="mf-VERBA" placeholder="Ex: 3390.33">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Ano (Exercício)</div>
+          <input type="text" id="mf-EXERCICIO" placeholder="Ex: 2025">
+        </div>
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(1)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 2: DADOS PESSOAIS ── -->
+  <div class="mf-screen" id="mfscreen-2">
+    <div class="mf-card">
+      <div class="mf-card-title">🪪 Seus Dados Pessoais</div>
+      <div class="mf-card-sub">Preencha como está no seu documento de identificação</div>
+
+      <div class="mf-field">
+        <div class="mf-label">Seu nome completo <button class="tip-btn" data-tip="NOME">?</button></div>
+        <input type="text" id="mf-NOME" placeholder="Nome completo">
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Data de nascimento <button class="tip-btn" data-tip="NASCIMENTO">?</button></div>
+          <input type="text" id="mf-NASCIMENTO" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Seu telefone <button class="tip-btn" data-tip="TEL">?</button></div>
+          <input type="text" id="mf-TEL" data-mask="tel" placeholder="(38) 99999-9999" maxlength="15">
+        </div>
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">Seu endereço <button class="tip-btn" data-tip="ENDERECO">?</button></div>
+        <input type="text" id="mf-ENDERECO" placeholder="Rua, número, bairro, cidade">
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">RG <button class="tip-btn" data-tip="RG">?</button></div>
+          <input type="text" id="mf-RG" placeholder="Número do RG">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">CPF <button class="tip-btn" data-tip="CPF">?</button></div>
+          <input type="text" id="mf-CPF" data-mask="cpf" placeholder="000.000.000-00" maxlength="14">
+        </div>
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">E-mail <button class="tip-btn" data-tip="EMAIL">?</button></div>
+        <input type="email" id="mf-EMAIL" placeholder="seu@email.com">
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">Seu cargo ou função <button class="tip-btn" data-tip="CARGO">?</button></div>
+        <input type="text" id="mf-CARGO" placeholder="Ex: Agente de Saúde Pública">
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Secretaria <button class="tip-btn" data-tip="SECRETARIA">?</button></div>
+          <input type="text" id="mf-SECRETARIA" placeholder="Secretaria Municipal de...">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Registro Funcional <button class="tip-btn" data-tip="REG">?</button></div>
+          <input type="text" id="mf-REG" placeholder="Nº do registro">
+        </div>
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(2)">← Voltar</button>
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(2)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 3: BANCO ── -->
+  <div class="mf-screen" id="mfscreen-3">
+    <div class="mf-card">
+      <div class="mf-card-title">🏦 Dados Bancários</div>
+      <div class="mf-card-sub">Para recebimento das diárias</div>
+
+      <div class="mf-field">
+        <div class="mf-label">Nome do banco <button class="tip-btn" data-tip="BANCO">?</button></div>
+        <input type="text" id="mf-BANCO" placeholder="Ex: Bradesco, Caixa, BB">
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Agência <button class="tip-btn" data-tip="AG">?</button></div>
+          <input type="text" id="mf-AG" placeholder="1234-5">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Conta <button class="tip-btn" data-tip="CONTA">?</button></div>
+          <input type="text" id="mf-CONTA" placeholder="12345-6">
+        </div>
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(3)">← Voltar</button>
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(3)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 4: VIAGEM ── -->
+  <div class="mf-screen" id="mfscreen-4">
+    <div class="mf-card">
+      <div class="mf-card-title">✈️ Dados da Viagem</div>
+      <div class="mf-card-sub">Para onde vai e por quê</div>
+
+      <div class="mf-field">
+        <div class="mf-label">Por que você vai viajar? <button class="tip-btn" data-tip="MOTIVO">?</button></div>
+        <input type="text" id="mf-MOTIVO" placeholder="Ex: Participar da Conferência Estadual de Saúde">
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">Descreva o objetivo da viagem <button class="tip-btn" data-tip="OBJETIVO">?</button></div>
+        <textarea id="mf-OBJETIVO" rows="3" placeholder="Explique o motivo com mais detalhes..."></textarea>
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Quando vai? <button class="tip-btn" data-tip="DATAIDA">?</button></div>
+          <input type="text" id="mf-DATAIDA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Quando volta? <button class="tip-btn" data-tip="DATAVOLTA">?</button></div>
+          <input type="text" id="mf-DATAVOLTA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Para onde vai? <button class="tip-btn" data-tip="LOCAL">?</button></div>
+          <input type="text" id="mf-LOCAL" placeholder="Ex: Belo Horizonte/MG">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Quantas diárias? <button class="tip-btn" data-tip="QTD">?</button></div>
+          <input type="number" id="mf-QTD" min="0.5" step="0.5" placeholder="Ex: 5">
+        </div>
+      </div>
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Sua faixa salarial <button class="tip-btn" data-tip="FAIXA">?</button></div>
+          <select id="mf-FAIXA">
+            <option value="">Selecione...</option>
+            <option value="I">Faixa I — Técnico / Colaborador</option>
+            <option value="II">Faixa II — Técnico Superior</option>
+            <option value="III">Faixa III — Secretário</option>
+            <option value="IV">Faixa IV — Prefeito</option>
+          </select>
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Valor da diária (R$) <button class="tip-btn" data-tip="VT">?</button></div>
+          <input type="text" id="mf-VDIARIA" data-mask="moeda" placeholder="0,00">
+        </div>
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(4)">← Voltar</button>
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(4)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 5: TRANSPORTE ── -->
+  <div class="mf-screen" id="mfscreen-5">
+    <div class="mf-card">
+      <div class="mf-card-title">🚌 Como vai viajar?</div>
+      <div class="mf-card-sub">Selecione o meio de transporte</div>
+
+      <div class="mf-field">
+        <div class="mf-pills mf-pills-4">
+          <label class="mf-pill" id="mfpill-M1">
+            <input type="radio" name="transp" value="M1">
+            <span class="pill-icon">✈️</span>Avião
+          </label>
+          <label class="mf-pill" id="mfpill-M2">
+            <input type="radio" name="transp" value="M2">
+            <span class="pill-icon">🚌</span>Ônibus
+          </label>
+          <label class="mf-pill" id="mfpill-M3">
+            <input type="radio" name="transp" value="M3">
+            <span class="pill-icon">🚗</span>Carro Oficial
+          </label>
+          <label class="mf-pill" id="mfpill-M4">
+            <input type="radio" name="transp" value="M4">
+            <span class="pill-icon">🚘</span>Carro Próprio
+          </label>
+        </div>
+      </div>
+
+      <div class="mf-grid-2">
+        <div class="mf-field">
+          <div class="mf-label">Horário de saída <button class="tip-btn" data-tip="IDA">?</button></div>
+          <input type="text" id="mf-IDA" placeholder="Ex: 08/06/2025 às 22:00">
+          <div class="mf-hint">De Montes Claros para o destino</div>
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Horário de retorno <button class="tip-btn" data-tip="VOLTA">?</button></div>
+          <input type="text" id="mf-VOLTA" placeholder="Ex: 13/06/2025 às 03:00">
+          <div class="mf-hint">Do destino para Montes Claros</div>
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Valor da passagem ida (R$) <button class="tip-btn" data-tip="RSIDA">?</button></div>
+          <input type="text" id="mf-RSIDA" data-mask="moeda" placeholder="0,00">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Valor da passagem volta (R$) <button class="tip-btn" data-tip="RSVOLTA">?</button></div>
+          <input type="text" id="mf-RSVOLTA" data-mask="moeda" placeholder="0,00">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label" style="font-size:17px;color:#111;">💰 VALOR TOTAL (R$) <button class="tip-btn" data-tip="VT">?</button></div>
+          <input type="text" id="mf-VT" data-mask="moeda" placeholder="0,00" style="font-size:20px;font-weight:900;border-width:3px;">
+        </div>
+        <div class="mf-field">
+          <div class="mf-label">Data de hoje <button class="tip-btn" data-tip="DATA">?</button></div>
+          <input type="text" id="mf-DATA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+        </div>
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(5)">← Voltar</button>
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(5)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 6: CHEFIA ── -->
+  <div class="mf-screen" id="mfscreen-6">
+    <div class="mf-card">
+      <div class="mf-card-title">👔 Dados do seu chefe</div>
+      <div class="mf-card-sub">Quem vai assinar a autorização</div>
+
+      <div class="mf-field">
+        <div class="mf-label">Nome do seu chefe <button class="tip-btn" data-tip="CHEFE">?</button></div>
+        <input type="text" id="mf-CHEFE" placeholder="Nome completo do chefe imediato">
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">Cargo do chefe <button class="tip-btn" data-tip="FUNCAO">?</button></div>
+        <input type="text" id="mf-FUNCAO" placeholder="Ex: Presidente do Conselho Municipal de Saúde">
+      </div>
+      <div class="mf-field">
+        <div class="mf-label">Setor / Departamento <button class="tip-btn" data-tip="DEPARTAMENTO">?</button></div>
+        <input type="text" id="mf-DEPARTAMENTO" placeholder="Ex: Conselho Municipal de Saúde de Montes Claros">
+      </div>
+    </div>
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(6)">← Voltar</button>
+      <button class="mf-btn mf-btn-primary" onclick="mfAvancar(6)">Revisar →</button>
+    </div>
+  </div>
+
+  <!-- ── TELA 7: GERAR ── -->
+  <div class="mf-screen" id="mfscreen-7">
+    <div class="mf-card">
+      <div class="mf-card-title">✅ Tudo pronto!</div>
+      <div class="mf-card-sub">Escolha o formato e clique em gerar</div>
+
+      <div class="mf-field">
+        <div class="mf-label">Formato do documento</div>
+        <div class="mf-pills">
+          <label class="mf-pill selected" id="mfpill-fmt-pdf">
+            <input type="radio" name="mf-formato" value="pdf" checked>
+            <span class="pill-icon">📄</span>
+            PDF<br><small style="font-weight:600;font-size:11px;color:#6b7280;">Pronto para imprimir</small>
+          </label>
+          <label class="mf-pill" id="mfpill-fmt-doc">
+            <input type="radio" name="mf-formato" value="doc">
+            <span class="pill-icon">📝</span>
+            Google Doc<br><small style="font-weight:600;font-size:11px;color:#6b7280;">Para editar depois</small>
+          </label>
+        </div>
+      </div>
+
+      <button class="mf-btn mf-btn-verde" id="mf-btn-gerar" onclick="mfGerarDocumento()" style="font-size:20px;padding:22px;">
+        <span class="mf-btn-icon">✨</span> GERAR MEU DOCUMENTO
+      </button>
+    </div>
+
+    <div class="mf-resultado" id="mf-resultado">
+      <div class="mf-resultado-icon">🎉</div>
+      <div class="mf-resultado-title">Documento pronto!</div>
+      <div class="mf-resultado-sub" id="mf-resultado-sub">Seu documento foi gerado com sucesso.</div>
+      <div class="mf-resultado-btns">
+        <a id="mf-resultado-link" href="#" target="_blank" class="mf-btn mf-btn-primary" style="text-decoration:none;">
+          <span class="mf-btn-icon">📂</span> Abrir no Drive
+        </a>
+        <button class="mf-btn mf-btn-secondary" onclick="mfNovoDoc()">
+          ➕ Nova solicitação
+        </button>
+      </div>
+    </div>
+
+    <div class="mf-nav-row">
+      <button class="mf-btn mf-btn-secondary" onclick="mfVoltar(7)">← Voltar</button>
+      <button class="mf-btn mf-btn-secondary" onclick="mfLimpar()">🗑️ Limpar tudo</button>
+    </div>
+  </div>
+
+</div><!-- /mf-content -->
+
+<footer class="mf-footer">
+  <img src="https://i.ibb.co/TxHFTCjv/Logotipo-CMSMOC-2025-A4.png" alt="Logo CMS">
+  Conselho Municipal de Saúde de Montes Claros · CMS Inteligente · 2025
+</footer>
+
+<script type="module">
+import { aplicarMascaras } from './js/mascaras.js';
+import { iniciarTooltips, toggleTooltips } from './js/tooltips.js';
+
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbys0aFDatds_EGFBL9dNgJlD2HdDhltQc645GCGnizYtQxpbQ_N-i_xb76ziJPC0D3KuA/exec';
+const LS_KEY  = 'cms_diarias_dados';
+
+// Mapeamento: campos do modo fácil (prefixo mf-) → tags do template
+const CAMPOS_MF = ['VERBA','EXERCICIO','NOME','NASCIMENTO','TEL','ENDERECO','RG','CPF','EMAIL','CARGO',
+  'BANCO','AG','CONTA','SECRETARIA','REG','MOTIVO','OBJETIVO','DATAIDA','DATAVOLTA','QTD','LOCAL',
+  'FAIXA','VDIARIA','IDA','VOLTA','RSIDA','RSVOLTA','VT','DATA','CHEFE','FUNCAO','DEPARTAMENTO'];
+
+let telaAtual = 1;
+
+window.onload = () => {
+  aplicarMascaras();
+  iniciarTooltips();
+  carregarLS();
+  preencherDataHoje();
+
+  // Sincroniza pills com listeners
+  document.querySelectorAll('.mf-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const name = pill.querySelector('input')?.name;
+      if (!name) return;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(i =>
+        i.closest('.mf-pill')?.classList.remove('selected'));
+      pill.classList.add('selected');
+      salvarLS();
+    });
+  });
+  // Auto-save
+  let t;
+  document.addEventListener('input', () => { clearTimeout(t); t = setTimeout(salvarLS, 800); });
+};
+
+// Expõe para HTML onclick
+window.toggleTooltips = toggleTooltips;
+window.mfAvancar = (n) => { salvarLS(); mostrarTela(n + 1); };
+window.mfVoltar  = (n) => mostrarTela(n - 1);
+window.mfLimpar  = () => {
+  if (!confirm('Limpar todos os dados?')) return;
+  localStorage.removeItem(LS_KEY);
+  CAMPOS_MF.forEach(c => { const el=document.getElementById('mf-'+c); if(el) el.value=''; });
+  document.querySelectorAll('.mf-pill.selected').forEach(p => p.classList.remove('selected'));
+  preencherDataHoje();
+  mostrarTela(1);
+};
+window.mfNovoDoc = () => {
+  document.getElementById('mf-resultado').classList.remove('visible');
+  mostrarTela(1);
+};
+
+function mostrarTela(n) {
+  telaAtual = n;
+  document.querySelectorAll('.mf-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('mfscreen-' + n)?.classList.add('active');
+  for (let i = 1; i <= 7; i++) {
+    const d = document.getElementById('mfstep-' + i);
+    if (!d) continue;
+    d.classList.remove('active','done');
+    if (i < n) d.classList.add('done');
+    else if (i === n) d.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function coletarDados() {
+  const d = {};
+  CAMPOS_MF.forEach(c => { const el=document.getElementById('mf-'+c); d[c]=el?el.value.trim():''; });
+  const benef  = document.querySelector('.mf-pill.selected input[name="benef"]')?.value  || '';
+  const transp = document.querySelector('.mf-pill.selected input[name="transp"]')?.value || '';
+  d.B1=benef==='B1'?'X':''; d.B2=benef==='B2'?'X':''; d.B3=benef==='B3'?'X':'';
+  d.M1=transp==='M1'?'X':''; d.M2=transp==='M2'?'X':''; d.M3=transp==='M3'?'X':''; d.M4=transp==='M4'?'X':'';
+  return d;
+}
+
+window.mfGerarDocumento = async () => {
+  const formato = document.querySelector('input[name="mf-formato"]:checked')?.value || 'pdf';
+  const dados   = coletarDados();
+  const btn     = document.getElementById('mf-btn-gerar');
+  btn.disabled  = true;
+  document.getElementById('mf-overlay').classList.add('visible');
+  try {
+    const resp = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'gerarDiarias', dados, formato })
+    });
+    const res = await resp.json();
+    if (res.erro) throw new Error(res.erro);
+    document.getElementById('mf-overlay').classList.remove('visible');
+    btn.disabled = false;
+    const link = document.getElementById('mf-resultado-link');
+    link.href = res.url;
+    document.getElementById('mf-resultado-sub').textContent = res.nome || 'Documento criado com sucesso!';
+    document.getElementById('mf-resultado').classList.add('visible');
+    document.getElementById('mf-resultado').scrollIntoView({ behavior:'smooth', block:'center' });
+  } catch(err) {
+    document.getElementById('mf-overlay').classList.remove('visible');
+    btn.disabled = false;
+    alert('❌ Erro ao gerar: ' + err.message);
+  }
+};
+
+function salvarLS() {
+  const d = {};
+  CAMPOS_MF.forEach(c => { const el=document.getElementById('mf-'+c); if(el) d[c]=el.value; });
+  d._benef  = document.querySelector('.mf-pill.selected input[name="benef"]')?.value  || '';
+  d._transp = document.querySelector('.mf-pill.selected input[name="transp"]')?.value || '';
+  localStorage.setItem(LS_KEY, JSON.stringify(d));
+}
+
+function carregarLS() {
+  const raw = localStorage.getItem(LS_KEY);
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    CAMPOS_MF.forEach(c => { const el=document.getElementById('mf-'+c); if(el&&d[c]) el.value=d[c]; });
+    if (d._benef)  document.querySelector(`input[name="benef"][value="${d._benef}"]`)?.closest('.mf-pill')?.classList.add('selected');
+    if (d._transp) document.querySelector(`input[name="transp"][value="${d._transp}"]`)?.closest('.mf-pill')?.classList.add('selected');
+  } catch(e) {}
+}
+
+function preencherDataHoje() {
+  const el = document.getElementById('mf-DATA');
+  if (el && !el.value) {
+    const h = new Date();
+    el.value = `${String(h.getDate()).padStart(2,'0')}/${String(h.getMonth()+1).padStart(2,'0')}/${h.getFullYear()}`;
+  }
+}
+</script>
+</body>
+</html>

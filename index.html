@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="description" content="Solicitação de Diárias — Conselho Municipal de Saúde de Montes Claros">
+  <title>Solicitar Diárias · CMS Montes Claros</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Ícone PWA placeholder -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+<!-- ── OVERLAY LOADING ── -->
+<div id="overlay-loading" class="overlay-loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Gerando seu documento…</div>
+  <div style="color:rgba(255,255,255,0.6);font-size:13px;">Isso pode levar alguns segundos</div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ── TOOLTIP ── -->
+<div class="tooltip-bubble" id="tooltip-bubble"></div>
+
+<!-- ════════════════════════════════════
+     HEADER
+════════════════════════════════════ -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">📋</div>
+      <div>
+        <div class="header-title">Solicitação de Diárias</div>
+        <div class="header-sub">Conselho Municipal de Saúde · Montes Claros</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-tooltip-toggle" onclick="toggleTooltips()">💡 Dicas: ON</button>
+      <a href="modo-facil.html" class="btn-modo-facil">🙋 Modo Fácil</a>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-bar"></div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════
+     FORMULÁRIO
+════════════════════════════════════ -->
+<main class="main-container">
+  <form id="form-diarias" novalidate>
+
+    <!-- ── 1. TIPO DE BENEFICIÁRIO ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+          <div class="section-title">Tipo de Beneficiário</div>
+          <div class="section-sub">Quem está solicitando a diária</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <div class="field-label">
+            Selecione o tipo
+            <button type="button" class="tip-btn" data-tip="B1">?</button>
+          </div>
+          <div class="pills-group">
+            <label class="pill">
+              <input type="radio" name="benef" value="B1">
+              🏛️ Agente Público
+            </label>
+            <label class="pill">
+              <input type="radio" name="benef" value="B2">
+              🤝 Colaborador Eventual
+            </label>
+            <label class="pill">
+              <input type="radio" name="benef" value="B3">
+              🔗 Agente Público Externo
+            </label>
+          </div>
+        </div>
+        <div class="fields-grid grid-2">
+          <div class="field">
+            <div class="field-label">Verba <button type="button" class="tip-btn" data-tip="VERBA">?</button></div>
+            <input type="text" id="f-VERBA" placeholder="Ex: 3390.33">
+          </div>
+          <div class="field">
+            <div class="field-label">Exercício</div>
+            <input type="text" id="f-EXERCICIO" placeholder="Ex: 2025">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. DADOS PESSOAIS ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">🪪</div>
+        <div>
+          <div class="section-title">Dados Pessoais</div>
+          <div class="section-sub">Identificação do servidor</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="fields-grid grid-2">
+          <div class="field span-2">
+            <div class="field-label">Nome Completo <button type="button" class="tip-btn" data-tip="NOME">?</button></div>
+            <input type="text" id="f-NOME" placeholder="Nome completo conforme documento">
+          </div>
+          <div class="field">
+            <div class="field-label">Data de Nascimento <button type="button" class="tip-btn" data-tip="NASCIMENTO">?</button></div>
+            <input type="text" id="f-NASCIMENTO" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+          </div>
+          <div class="field">
+            <div class="field-label">Telefone <button type="button" class="tip-btn" data-tip="TEL">?</button></div>
+            <input type="text" id="f-TEL" data-mask="tel" placeholder="(38) 99999-9999" maxlength="15">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Endereço <button type="button" class="tip-btn" data-tip="ENDERECO">?</button></div>
+            <input type="text" id="f-ENDERECO" placeholder="Rua, número, bairro, cidade">
+          </div>
+          <div class="field">
+            <div class="field-label">RG <button type="button" class="tip-btn" data-tip="RG">?</button></div>
+            <input type="text" id="f-RG" placeholder="Nº do RG">
+          </div>
+          <div class="field">
+            <div class="field-label">CPF <button type="button" class="tip-btn" data-tip="CPF">?</button></div>
+            <input type="text" id="f-CPF" data-mask="cpf" placeholder="000.000.000-00" maxlength="14">
+            <div class="erro-msg" id="e-CPF">⚠ CPF inválido</div>
+          </div>
+          <div class="field span-2">
+            <div class="field-label">E-mail Institucional <button type="button" class="tip-btn" data-tip="EMAIL">?</button></div>
+            <input type="email" id="f-EMAIL" placeholder="servidor@prefeitura.gov.br">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Cargo / Função <button type="button" class="tip-btn" data-tip="CARGO">?</button></div>
+            <input type="text" id="f-CARGO" placeholder="Ex: Agente de Saúde Pública">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. DADOS BANCÁRIOS E FUNCIONAIS ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">🏦</div>
+        <div>
+          <div class="section-title">Dados Bancários e Funcionais</div>
+          <div class="section-sub">Para recebimento e registro</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="fields-grid grid-3">
+          <div class="field">
+            <div class="field-label">Banco <button type="button" class="tip-btn" data-tip="BANCO">?</button></div>
+            <input type="text" id="f-BANCO" placeholder="Ex: Bradesco">
+          </div>
+          <div class="field">
+            <div class="field-label">Agência <button type="button" class="tip-btn" data-tip="AG">?</button></div>
+            <input type="text" id="f-AG" placeholder="1234-5">
+          </div>
+          <div class="field">
+            <div class="field-label">Conta nº <button type="button" class="tip-btn" data-tip="CONTA">?</button></div>
+            <input type="text" id="f-CONTA" placeholder="12345-6">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Secretaria <button type="button" class="tip-btn" data-tip="SECRETARIA">?</button></div>
+            <input type="text" id="f-SECRETARIA" placeholder="Secretaria Municipal de...">
+          </div>
+          <div class="field">
+            <div class="field-label">Registro Funcional <button type="button" class="tip-btn" data-tip="REG">?</button></div>
+            <input type="text" id="f-REG" placeholder="Nº do registro">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. DADOS DA VIAGEM ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">✈️</div>
+        <div>
+          <div class="section-title">Dados da Viagem</div>
+          <div class="section-sub">Motivo, datas, destino e diárias</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="fields-grid grid-2">
+          <div class="field span-2">
+            <div class="field-label">Motivo da Viagem <button type="button" class="tip-btn" data-tip="MOTIVO">?</button></div>
+            <input type="text" id="f-MOTIVO" placeholder="Ex: Participar da 5ª Conferência Estadual de Saúde">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Objetivo / Assunto / Evento <button type="button" class="tip-btn" data-tip="OBJETIVO">?</button></div>
+            <textarea id="f-OBJETIVO" rows="2" placeholder="Descreva o objetivo completo da viagem..." style="resize:vertical;"></textarea>
+          </div>
+          <div class="field">
+            <div class="field-label">Data de Ida <button type="button" class="tip-btn" data-tip="DATAIDA">?</button></div>
+            <input type="text" id="f-DATAIDA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+          </div>
+          <div class="field">
+            <div class="field-label">Data de Volta <button type="button" class="tip-btn" data-tip="DATAVOLTA">?</button></div>
+            <input type="text" id="f-DATAVOLTA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+          </div>
+          <div class="field">
+            <div class="field-label">Qtd. de Diárias <button type="button" class="tip-btn" data-tip="QTD">?</button></div>
+            <input type="number" id="f-QTD" min="0.5" step="0.5" placeholder="Ex: 5">
+          </div>
+          <div class="field">
+            <div class="field-label">Destino <button type="button" class="tip-btn" data-tip="LOCAL">?</button></div>
+            <input type="text" id="f-LOCAL" placeholder="Ex: Belo Horizonte/MG">
+          </div>
+          <div class="field">
+            <div class="field-label">Faixa <button type="button" class="tip-btn" data-tip="FAIXA">?</button></div>
+            <select id="f-FAIXA">
+              <option value="">Selecione...</option>
+              <option value="I">Faixa I — Técnico Médio / Colaborador</option>
+              <option value="II">Faixa II — Técnico Superior / Chefe</option>
+              <option value="III">Faixa III — Secretário / Procurador</option>
+              <option value="IV">Faixa IV — Prefeito / Vice-Prefeito</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label">Valor da Diária (R$)</div>
+            <input type="text" id="f-VDIARIA" data-mask="moeda" placeholder="0,00">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 5. TRANSPORTE E HORÁRIOS ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">🚌</div>
+        <div>
+          <div class="section-title">Transporte e Horários</div>
+          <div class="section-sub">Meio de transporte, horários e passagens</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="field" style="margin-bottom:16px;">
+          <div class="field-label">Meio de Transporte <button type="button" class="tip-btn" data-tip="M1">?</button></div>
+          <div class="pills-group">
+            <label class="pill"><input type="radio" name="transp" value="M1"> ✈️ Aéreo</label>
+            <label class="pill"><input type="radio" name="transp" value="M2"> 🚌 Rodoviário</label>
+            <label class="pill"><input type="radio" name="transp" value="M3"> 🚗 Veículo Oficial</label>
+            <label class="pill"><input type="radio" name="transp" value="M4"> 🚘 Veículo Próprio</label>
+          </div>
+        </div>
+        <div class="fields-grid grid-2">
+          <div class="field">
+            <div class="field-label">Saída (data e hora) <button type="button" class="tip-btn" data-tip="IDA">?</button></div>
+            <input type="text" id="f-IDA" placeholder="Ex: 08/06/2025 às 22:00">
+            <div class="hint">Montes Claros → destino</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Retorno (data e hora) <button type="button" class="tip-btn" data-tip="VOLTA">?</button></div>
+            <input type="text" id="f-VOLTA" placeholder="Ex: 13/06/2025 às 03:00">
+            <div class="hint">Destino → Montes Claros</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Passagem Ida (R$) <button type="button" class="tip-btn" data-tip="RSIDA">?</button></div>
+            <input type="text" id="f-RSIDA" data-mask="moeda" placeholder="0,00">
+          </div>
+          <div class="field">
+            <div class="field-label">Passagem Volta (R$) <button type="button" class="tip-btn" data-tip="RSVOLTA">?</button></div>
+            <input type="text" id="f-RSVOLTA" data-mask="moeda" placeholder="0,00">
+          </div>
+          <div class="field">
+            <div class="field-label">VALOR TOTAL (R$) <button type="button" class="tip-btn" data-tip="VT">?</button></div>
+            <input type="text" id="f-VT" data-mask="moeda" placeholder="0,00" style="font-weight:700;font-size:15px;">
+          </div>
+          <div class="field">
+            <div class="field-label">Data do Formulário <button type="button" class="tip-btn" data-tip="DATA">?</button></div>
+            <input type="text" id="f-DATA" data-mask="data" placeholder="DD/MM/AAAA" maxlength="10">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 6. CHEFIA ── -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon">👔</div>
+        <div>
+          <div class="section-title">Chefia Autorizadora</div>
+          <div class="section-sub">Quem vai assinar a autorização</div>
+        </div>
+        <span class="section-chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="fields-grid grid-2">
+          <div class="field span-2">
+            <div class="field-label">Nome do Chefe <button type="button" class="tip-btn" data-tip="CHEFE">?</button></div>
+            <input type="text" id="f-CHEFE" placeholder="Nome completo do chefe imediato">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Cargo do Chefe <button type="button" class="tip-btn" data-tip="FUNCAO">?</button></div>
+            <input type="text" id="f-FUNCAO" placeholder="Ex: Presidente do Conselho Municipal de Saúde">
+          </div>
+          <div class="field span-2">
+            <div class="field-label">Departamento <button type="button" class="tip-btn" data-tip="DEPARTAMENTO">?</button></div>
+            <input type="text" id="f-DEPARTAMENTO" placeholder="Ex: Conselho Municipal de Saúde de Montes Claros">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AÇÃO FINAL ── -->
+    <div class="action-bar">
+      <div class="action-bar-left">
+        <div>
+          <div class="field-label" style="margin-bottom:6px;">Formato do documento</div>
+          <div class="pills-group">
+            <label class="pill selected"><input type="radio" name="formato" value="pdf" checked> 📄 PDF</label>
+            <label class="pill"><input type="radio" name="formato" value="doc"> 📝 Google Doc</label>
+          </div>
+        </div>
+      </div>
+      <div class="action-bar-right">
+        <button type="button" class="btn btn-danger" onclick="limparFormulario()">🗑️ Limpar</button>
+        <button type="submit" class="btn btn-verde" id="btn-gerar" style="padding:14px 28px;font-size:15px;">
+          ✨ Gerar Documento
+        </button>
+      </div>
+    </div>
+
+    <!-- ── RESULTADO ── -->
+    <div class="resultado-box" id="resultado-box" style="margin-top:20px;">
+      <div class="resultado-icon">🎉</div>
+      <div class="resultado-title">Documento gerado!</div>
+      <div class="resultado-sub" id="resultado-nome">Seu documento está pronto no Google Drive.</div>
+      <div class="resultado-btns">
+        <a id="resultado-link" href="#" target="_blank" class="btn btn-primary">📂 Abrir no Drive</a>
+        <button type="button" id="btn-download" class="btn btn-verde">⬇️ Baixar</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('resultado-box').classList.remove('visible')">✕ Fechar</button>
+      </div>
+    </div>
+
+  </form>
+</main>
+
+<!-- ── RODAPÉ ── -->
+<footer class="app-footer">
+  <img src="https://i.ibb.co/TxHFTCjv/Logotipo-CMSMOC-2025-A4.png" alt="Logo CMS Montes Claros">
+  Conselho Municipal de Saúde de Montes Claros · CMS Inteligente · 2025<br>
+  Decreto Municipal nº 2.620/2009 — Concessão de Diárias
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
